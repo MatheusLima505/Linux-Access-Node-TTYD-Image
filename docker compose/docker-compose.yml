@@ -1,0 +1,39 @@
+services:
+  ttyd_user1:
+    image: ttyd-test
+    container_name: ttyd_user1
+    ports:
+      - "7681:7681"
+    tty: true
+    networks:
+      - app-network  # Certifique-se de que o contêiner está na rede
+    command: ["ttyd", "-p", "7681", "-W", "bash"]
+
+
+  ttyd_user2:
+    image: ttyd-test
+    container_name: ttyd_user2
+    ports:
+      - "7682:7682"
+    tty: true
+    networks:
+      - app-network  # Certifique-se de que o contêiner está na rede
+    command: ["ttyd", "-p", "7682", "-W", "bash"]
+
+
+  nginx:
+    image: nginx
+    container_name: nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - ttyd_user1
+      - ttyd_user2
+    networks:
+      - app-network  # Certifique-se de que o contêiner está na rede
+
+networks:
+  app-network:
+    driver: bridge
