@@ -1,11 +1,12 @@
 Just a scratch of a project that can become really big.
 
-At the moment it just runs a container that boots up a python file which will get a random image of a dog.
+At the moment it is a docker-compose app that boots up two(or more, if you want) TTYD containers protected by a reverse proxy made with NGINX
 
 Objetives:
-  Create a server that boots up containers for generic applications from the clients browsers
-  Create a useful application for the server to run
-  Run the applications directly in the server and just stream the frontend to the clients
+   ̶C̶r̶e̶a̶t̶e̶ ̶a̶ ̶s̶e̶r̶v̶e̶r̶ ̶t̶h̶a̶t̶ ̶b̶o̶o̶t̶s̶ ̶u̶p̶ ̶c̶o̶n̶t̶a̶i̶n̶e̶r̶s̶ ̶f̶o̶r̶ ̶g̶e̶n̶e̶r̶i̶c̶ ̶a̶p̶p̶l̶i̶c̶a̶t̶i̶o̶n̶s̶ ̶f̶r̶o̶m̶ ̶t̶h̶e̶ ̶c̶l̶i̶e̶n̶t̶s̶ ̶b̶r̶o̶w̶s̶e̶r̶s̶
+   ̶C̶r̶e̶a̶t̶e̶ ̶a̶ ̶u̶s̶e̶f̶u̶l̶ ̶a̶p̶p̶l̶i̶c̶a̶t̶i̶o̶n̶ ̶f̶o̶r̶ ̶t̶h̶e̶ ̶s̶e̶r̶v̶e̶r̶ ̶t̶o̶ ̶r̶u̶n̶
+   ̶R̶u̶n̶ ̶t̶h̶e̶ ̶a̶p̶p̶l̶i̶c̶a̶t̶i̶o̶n̶s̶ ̶d̶i̶r̶e̶c̶t̶l̶y̶ ̶i̶n̶ ̶t̶h̶e̶ ̶s̶e̶r̶v̶e̶r̶ ̶a̶n̶d̶ ̶j̶u̶s̶t̶ ̶s̶t̶r̶e̶a̶m̶ ̶t̶h̶e̶ ̶f̶r̶o̶n̶t̶e̶n̶d̶ ̶t̶o̶ ̶t̶h̶e̶ ̶c̶l̶i̶e̶n̶t̶s̶
+  Create an authentication system with password and user
   Integrate it with SUAP
   Make a cluster-computer that will run it smoothly
 
@@ -15,6 +16,5 @@ Study topics:
   Containers, Docker and Kubernets
   RTP(Real-Time-Protocol)
   How to setup a cluster
-
-  App. ideas:
-  Linux simulator for the 4th graders
+  TTYD
+  NGINX
