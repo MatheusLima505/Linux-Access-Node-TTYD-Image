@@ -18,3 +18,9 @@ Study topics:
 
   App. ideas:
   Linux simulator for the 4th graders
+
+  Notes:
+    site-content is the beta for the fronted of the authentication system
+    regular-docker is the beta of the main TTYD with Dockerfile
+    docker-compose  is the beta of the main TTYD system with Docker Compose
+  
