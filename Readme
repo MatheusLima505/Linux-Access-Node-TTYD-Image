@@ -1,26 +1,50 @@
-Just a scratch of a project that can become really big.
+# LAN - Linux Access Node
 
-At the moment it just runs a container that boots up a python file which will get a random image of a dog.
+**Linux Access Node** is an educational platform designed to give students access to Linux terminals through Docker containers. This project aims to provide an environment where students can practice Linux commands and concepts directly from a web interface. It's especially useful for courses in computer networks and systems administration, where hands-on experience with Linux is essential for mastering key skills.
 
-Objetives:
-  Create a server that boots up containers for generic applications from the clients browsers
-  Create a useful application for the server to run
-  Run the applications directly in the server and just stream the frontend to the clients
-  Integrate it with SUAP
-  Make a cluster-computer that will run it smoothly
+## Key Features
 
-Study topics:
-  Linux terminal, how it works and how can I use it for the project
-  APIs in general
-  Containers, Docker and Kubernets
-  RTP(Real-Time-Protocol)
-  How to setup a cluster
+- **Web-based Linux terminals**: No installation required, accessible through a browser.
+- **Authentication and user management**: Each student has their own account, ensuring personalized and secure access.
+- **Persistent progress**: Student progress is saved inside the Docker container, allowing them to continue where they left off.
+- **Scalable infrastructure**: The system runs on a cluster of computers, utilizing old hardware to provide cost-effective resources.
+- **Hands-on learning**: Students can practice networking and Linux fundamentals in a real-world environment.
 
-  App. ideas:
-  Linux simulator for the 4th graders
+## Installation
 
-  Notes:
-    site-content is the beta for the fronted of the authentication system
-    regular-docker is the beta of the main TTYD with Dockerfile
-    docker-compose  is the beta of the main TTYD system with Docker Compose
-  
+### Prerequisites
+
+- Docker:
+```bash
+sudo apt-get update
+
+```
+- Docker Compose:
+```bash
+sudo apt-get install docker docker-compose
+```
+
+### Build the image
+You'll need to create an image called ttyd-test, wich will be the one Docker Compose will use. Firstly get to the folder containing the Dockerfile:
+```bash
+cd /lan/regular-docker/
+```
+Then just build it:
+```bash
+sudo docker build -t ttyd-test .
+```
+
+## Using LAN
+
+It's pretty simple, just get to the docker_compose folder
+```bash
+cd /lan/docker_compose/
+```
+and docker compose up
+```bash
+docker compose up -d
+```
+Wait the containers finish loading and then you can test it at your local network, the default ports are 7681 and 7682
+```
+localhost:7681
+```
