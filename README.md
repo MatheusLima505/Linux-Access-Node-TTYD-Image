@@ -16,12 +16,13 @@
 
 - Docker:
 ```bash
-sudo apt-get update
+apt-get update
+apt-get install docker
 
 ```
 - Docker Compose:
 ```bash
-sudo apt-get install docker docker-compose
+apt-get install docker-compose
 ```
 
 ### Build the image
