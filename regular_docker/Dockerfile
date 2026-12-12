@@ -1,17 +1,20 @@
-FROM ubuntu:20.04
+FROM ubuntu:24.04
 
 ARG DEBIAN_FRONTEND=noninteractive
 
-# Install only the packages required to build ttyd and create the unprivileged user.
+# Install the build dependencies and the libraries required by ttyd at runtime.
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
-      build-essential cmake git libjson-c-dev libwebsockets-dev passwd && \
+      build-essential cmake git ca-certificates \
+      libjson-c-dev libwebsockets-dev libuv1-dev passwd && \
     rm -rf /var/lib/apt/lists/*
 
 # Build ttyd from source.
 RUN git clone --depth 1 https://github.com/tsl0922/ttyd.git /ttyd
 WORKDIR /ttyd
-RUN mkdir build && cd build && cmake .. && make -j"$(nproc)" && make install
+RUN mkdir build && cd build && \
+    cmake .. -DCMAKE_BUILD_TYPE=Release && \
+    make -j"$(nproc)" && make install
 
 # The terminal must never run as root. The home directory is the container's
 # persistent-volume mount point and is owned by the student account.
