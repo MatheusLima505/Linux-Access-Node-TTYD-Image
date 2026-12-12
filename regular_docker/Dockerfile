@@ -2,30 +2,26 @@ FROM ubuntu:20.04
 
 ARG DEBIAN_FRONTEND=noninteractive
 
-# Install dependencies
+# Install only the packages required to build ttyd and create the unprivileged user.
 RUN apt-get update && \
-    apt-get install -y build-essential cmake git libjson-c-dev libwebsockets-dev
+    apt-get install -y --no-install-recommends \
+      build-essential cmake git libjson-c-dev libwebsockets-dev passwd && \
+    rm -rf /var/lib/apt/lists/*
 
-# Clone the ttyd repository
-RUN git clone https://github.com/tsl0922/ttyd.git
-
-# Set the working directory to the source directory
+# Build ttyd from source.
+RUN git clone --depth 1 https://github.com/tsl0922/ttyd.git /ttyd
 WORKDIR /ttyd
+RUN mkdir build && cd build && cmake .. && make -j"$(nproc)" && make install
 
-# Create a build directory
-RUN mkdir build
+# The terminal must never run as root. The home directory is the container's
+# persistent-volume mount point and is owned by the student account.
+RUN useradd --create-home --uid 1000 --user-group --shell /bin/bash student && \
+    chown -R student:student /home/student && \
+    chmod 0750 /home/student
 
-# Set the working directory to the build directory
-WORKDIR /ttyd/build
+WORKDIR /home/student
+ENV HOME=/home/student
+USER student
 
-# Run cmake to configure the project
-RUN cmake ..
-
-# Build and install
-RUN make && make install
-
-# Set the working directory for the application
-WORKDIR /root
-
-# Command to run the application
-CMD ["ttyd", "-W", "bash"]
+EXPOSE 7681
+CMD ["ttyd", "-p", "7681", "-W", "-O", "bash"]
