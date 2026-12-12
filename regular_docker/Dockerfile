@@ -10,7 +10,13 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 
 # Build ttyd from source.
-RUN git clone --depth 1 https://github.com/tsl0922/ttyd.git /ttyd
+# Pin the upstream source to a reviewed commit instead of building moving main.
+ARG TTYD_COMMIT=2922cb89f518bae4d0fcf4d757a7419638fc71fc
+RUN git init /ttyd && \
+    cd /ttyd && \
+    git remote add origin https://github.com/tsl0922/ttyd.git && \
+    git fetch --depth 1 origin "${TTYD_COMMIT}" && \
+    git checkout --detach FETCH_HEAD
 WORKDIR /ttyd
 RUN mkdir build && cd build && \
     cmake .. -DCMAKE_BUILD_TYPE=Release && \
