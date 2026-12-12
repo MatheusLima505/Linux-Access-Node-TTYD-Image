@@ -24,7 +24,7 @@ RUN mkdir build && cd build && \
 
 # The terminal must never run as root. The home directory is the container's
 # persistent-volume mount point and is owned by the student account.
-RUN useradd --create-home --uid 1000 --user-group --shell /bin/bash student && \
+RUN useradd --create-home --uid 10001 --user-group --shell /bin/bash student && \
     chown -R student:student /home/student && \
     chmod 0750 /home/student
 
